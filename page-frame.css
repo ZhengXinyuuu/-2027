@@ -8,7 +8,7 @@
   src: url("./assets/ChillJinshuSongTextMedium.otf?v=20261129-fontfix4") format("opentype");
   font-style: normal;
   font-weight: 500;
-  font-display: block;
+  font-display: swap;
 }
 
 html,
