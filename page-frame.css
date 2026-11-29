@@ -31,6 +31,78 @@ body {
   flex: none;
 }
 
+.phone dialog,
+.profile dialog {
+  box-sizing: border-box;
+  width: min(79.49cqw, 310px, 90vw);
+  max-width: min(calc(var(--page-width) * 0.8), 90vw);
+  max-height: min(calc(var(--page-height) * 0.85), 85dvh);
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.phone dialog h2,
+.profile dialog h2 {
+  font-size: 16px;
+}
+
+.phone dialog p,
+.phone dialog li,
+.profile dialog p,
+.profile dialog li {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.phone dialog header,
+.profile dialog header {
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+
+.phone dialog input,
+.phone dialog select,
+.phone dialog textarea,
+.profile dialog input,
+.profile dialog select,
+.profile dialog textarea {
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.phone dialog form,
+.profile dialog form {
+  gap: 7px;
+}
+
+.phone dialog label,
+.profile dialog label {
+  gap: 4px;
+}
+
+.phone dialog .filter-options,
+.profile dialog .filter-options {
+  gap: 5px;
+}
+
+.phone dialog .filter-options button,
+.profile dialog .filter-options button {
+  padding: 5px 9px;
+}
+
+.phone dialog .outfit-image,
+.profile dialog .outfit-image {
+  max-height: 210px;
+}
+
+.phone dialog .close,
+.profile dialog .close {
+  top: 4px;
+  right: 8px;
+  font-size: 20px;
+}
+
 .phone {
   overflow-x: hidden;
   overflow-y: auto;
@@ -165,6 +237,10 @@ body {
   top: 14.23cqw;
   width: var(--page-width);
   max-width: var(--page-width);
+}
+
+.phone:has(> .navigation) > .home-indicator {
+  background: transparent;
 }
 
 .phone > .intro {

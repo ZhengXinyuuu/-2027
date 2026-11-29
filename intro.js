@@ -1,12 +1,14 @@
 (() => {
   const internal = (() => { try { return new URL(document.referrer).origin === location.origin; } catch { return false; } })();
   const replay = new URLSearchParams(location.search).get('intro') === 'replay';
-  if (!replay && (internal || location.search.includes('tab='))) return;
+  let onboardingComplete = false;
+  try { onboardingComplete = localStorage.getItem('wuxing-onboarding-complete') === '1'; } catch {}
+  if (!replay && (onboardingComplete || internal || location.search.includes('tab='))) return;
   const home = document.querySelector('.phone');
   const layer = document.createElement('section');
   layer.className = 'intro';
   layer.setAttribute('aria-label', '五行衣橱，正在开启你的穿搭指南');
-  layer.innerHTML = '<div class="intro-scene"><iframe class="intro-frame" src="./launch.html" title="五行衣橱启动页" tabindex="-1" aria-hidden="true"></iframe><div class="intro-veil"><canvas aria-hidden="true"></canvas></div></div><div class="intro-chrome"></div>';
+  layer.innerHTML = '<div class="intro-scene"><iframe class="intro-frame" src="./launch.html" title="五行衣橱启动页" tabindex="-1" aria-hidden="true"></iframe><div class="intro-veil"><canvas aria-hidden="true"></canvas></div></div><iframe class="profile-stage" src="./profile.html?embedded=1" title="完善个人信息" tabindex="-1"></iframe><div class="intro-chrome"></div>';
   const chrome = layer.querySelector('.intro-chrome');
   for (const selector of ['.status', '.capsule']) {
     const copy = home.querySelector(selector).cloneNode(true);
@@ -21,6 +23,7 @@
   const canvas = layer.querySelector('canvas'), ctx = canvas.getContext('2d');
   const scene = layer.querySelector('.intro-scene'), veil = layer.querySelector('.intro-veil');
   const launchFrame = layer.querySelector('iframe');
+  const profileFrame = layer.querySelector('.profile-stage');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let width, height, frame, elapsed = 0, previous, launchStar;
   const resize = () => { width = layer.clientWidth; height = layer.clientHeight; const dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = width*dpr; canvas.height = height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); };
@@ -80,6 +83,19 @@
     ctx.restore();
   }
   const finish = () => { cancelAnimationFrame(frame);window.removeEventListener('resize',resize);window.removeEventListener('pagehide',finish);layer.remove();home.inert=false;document.documentElement.classList.remove('intro-running'); };
+  const showProfile = () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener('resize', resize);
+    layer.classList.add('profile-active');
+    layer.querySelector('.intro-scene').remove();
+    chrome.remove();
+    profileFrame.tabIndex = 0;
+  };
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || event.source !== profileFrame.contentWindow || event.data?.type !== 'wuxing-profile-finished') return;
+    try { localStorage.setItem('wuxing-onboarding-complete', '1'); } catch {}
+    finish();
+  });
   function tick(now) {
     if(previous!==undefined && !document.hidden) elapsed+=Math.min(now-previous,100);
     previous=now;
@@ -101,7 +117,7 @@
       launchStar.style.transform=reduced?'none':`scale(${Math.max(0,pop)}) rotate(${angle}deg)`;
     }
     layer.dataset.phase=elapsed<1000?'logo':elapsed<1550?'morph':elapsed<2330?'expand':elapsed<3930?'launch-reveal':elapsed<4830?'star-pop':elapsed<6030?'launch':'home';
-    if(elapsed>=7530){finish();return;}
+    if(elapsed>=7530){showProfile();return;}
     frame=requestAnimationFrame(tick);
   }
   draw(0);frame=requestAnimationFrame(tick);

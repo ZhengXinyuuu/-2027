@@ -44,3 +44,9 @@
 .outfit .second-items .art-1{background-position-x:-75.76923cqw}
 .outfit .second-items .art-2{background-position-x:-106.666667cqw}
 .look-second:after{background-position:-119.48718cqw -10.25641cqw;mask-image:radial-gradient(ellipse,black 60%,transparent 100%)}
+.hero:not([data-look="1"]) .slide-indicator{display:none}
+.look-first:after{content:none}
+.look-first{background-image:url('./assets/detail-reference-clean.png')}
+.look-second{background-image:url('./assets/second-outfit-reference-clean.png')}
+.hero>button#favorite:before{content:none}
+.look-second:after{content:none}

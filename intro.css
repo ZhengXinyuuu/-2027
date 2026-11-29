@@ -1,12 +1,17 @@
 /* The scene fades independently; system chrome remains above every stage. */
-.intro{position:fixed;inset:0;z-index:1000;overflow:hidden;container-type:inline-size;pointer-events:none}
+.intro{position:fixed;top:50%;left:50%;right:auto;bottom:auto;width:var(--page-width,390px);height:var(--page-height,844px);transform:translate(-50%,-50%);z-index:1000;overflow:hidden;container-type:inline-size;pointer-events:none}
 .intro-scene,.intro-frame,.intro-veil{position:absolute;inset:0;width:100%;height:100%}
 .intro-scene,.intro-veil{background:#fff}
 .intro-frame{border:0;pointer-events:none}
+.profile-stage{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity 1350ms ease;}
+.intro.profile-active{pointer-events:auto}
+.intro.profile-active .profile-stage{opacity:1;pointer-events:auto}
+.intro.profile-active .intro-scene,.intro.profile-active .intro-chrome{display:none}
+.intro.profile-active .profile-stage{z-index:2}
 .intro canvas{position:absolute;width:100%;height:100%;inset:0}
 .intro-chrome{position:absolute;inset:0;pointer-events:none}
 .intro-chrome .capsule{background:transparent}
 .intro-indicator{position:absolute;bottom:.89%;left:36.54%;width:26.92%;height:3px;border-radius:9px;background:#333}
 html.intro-running,html.intro-running body{overflow:hidden}
 html.intro-running .phone>.status,html.intro-running .phone>.capsule{visibility:hidden}
-@media(min-width:601px){.intro{width:min(100vw,780px);left:50%;right:auto;transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.profile-stage{transition-duration:250ms}}
