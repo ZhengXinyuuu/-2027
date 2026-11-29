@@ -192,6 +192,11 @@ body {
   background: #fff;
 }
 
+.profile > .home-indicator {
+  height: 0.35545cqw;
+  background: #333;
+}
+
 .closet-frame > .fixed-top {
   height: 0;
   padding: 0;
