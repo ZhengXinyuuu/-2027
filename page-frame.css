@@ -5,10 +5,10 @@
 
 @font-face {
   font-family: "Chill Jinshu Song Text";
-  src: url("./assets/ChillJinshuSongTextMedium.otf?v=20261129-fontfix3") format("opentype");
+  src: url("./assets/ChillJinshuSongTextMedium.otf?v=20261129-fontfix4") format("opentype");
   font-style: normal;
   font-weight: 500;
-  font-display: swap;
+  font-display: block;
 }
 
 html,
