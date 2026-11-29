@@ -4,8 +4,8 @@
 
 
 /* Use the actual Medium font file without synthesized weight. */
-@font-face{font-family:'Closet Jinshu Medium';src:url('./assets/ChillJinshuSongTextMedium.otf') format('opentype');font-style:normal;font-weight:500;font-display:swap}
-.match>header>h1,.wardrobe>header>h1{font-family:'Closet Jinshu Medium',serif;font-weight:500;font-synthesis:none}
+
+.match>header>h1,.wardrobe>header>h1{font-family:"Chill Jinshu Song Text",serif;font-weight:500;font-synthesis:none}
 .expanded-art{display:flex;align-items:center;justify-content:center}
 .compact-crop{display:block;width:22.5cqw;height:18.69cqw;background-image:url('./assets/closet-reference.png');background-size:135cqw auto;background-repeat:no-repeat}
 /* Match the recommendation heading to PingFang SC Medium when available. */
@@ -14,11 +14,11 @@
 
 /* Add-garment dialog typography and balanced content spacing. */
 .add-garment-panel{padding:28px 32px;color:#333}
-.add-garment-panel h2{font-family:'Closet Jinshu Medium',serif;font-weight:500;font-synthesis:none;font-size:18px;line-height:1.5;color:#333;margin:0 0 18px}
+.add-garment-panel h2{font-family:"Chill Jinshu Song Text",serif;font-weight:500;font-synthesis:none;font-size:18px;line-height:1.5;color:#333;margin:0 0 18px}
 .add-garment-panel form{gap:16px}
 .add-garment-panel label{gap:8px}
 .add-garment-panel select{appearance:none;-webkit-appearance:none;padding-right:40px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px}
-.add-garment-panel button.primary{font-family:'Closet Jinshu Medium',serif;font-weight:500;font-synthesis:none;font-size:18px;line-height:1.5;padding:11px 20px;margin-top:4px}
+.add-garment-panel button.primary{font-family:"Chill Jinshu Song Text",serif;font-weight:500;font-synthesis:none;font-size:18px;line-height:1.5;padding:11px 20px;margin-top:4px}
 .add-garment-panel .close{width:32px;height:32px;right:12px;top:12px;padding:0;font-size:0;color:#888}
 .add-garment-panel .close:before,.add-garment-panel .close:after{content:'';position:absolute;left:7px;top:15px;width:18px;height:1.5px;background:currentColor;border-radius:1px;transform:rotate(45deg)}
 .add-garment-panel .close:after{transform:rotate(-45deg)}
@@ -49,7 +49,7 @@
 .fixed-top .status{background:transparent}
 
 /* Filter dialog follows the shared modal typography. */
-.filter-panel h2{font-family:'Closet Jinshu Medium',serif;font-weight:500;font-synthesis:none;font-size:18px;line-height:1.5;color:#333;margin:0 0 18px}
+.filter-panel h2{font-family:"Chill Jinshu Song Text",serif;font-weight:500;font-synthesis:none;font-size:18px;line-height:1.5;color:#333;margin:0 0 18px}
 .filter-panel .filter-options button{font-family:'Closet PingFang Medium','Microsoft YaHei',sans-serif;font-size:3.08cqw;font-weight:500;line-height:1.5;color:#333}
 
 .filter-panel{border-radius:3.2cqw}

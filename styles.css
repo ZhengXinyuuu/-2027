@@ -2,17 +2,17 @@
 
 /* Explicit typography requested for the information screen. */
 @font-face{font-family:"Profile PingFang SC";src:local("PingFangSC-Semibold"),local("PingFang SC Semibold"),local("苹方-简 中粗体");font-style:normal;font-weight:600;font-display:swap}
-@font-face{font-family:"寒蝉锦书宋";src:local("ChillJinshuSongMedium"),local("寒蝉锦书宋Medium");font-style:normal;font-weight:500;font-display:swap}
+
 .status-bar span{font-family:"Profile PingFang SC","PingFang SC",sans-serif;font-weight:600;font-size:16px;flex-shrink:0}
 .status-bar>svg{display:block;flex-shrink:0;aspect-ratio:5/1;height:auto}
-h1{font-family:"寒蝉锦书宋",serif;font-weight:500;font-size:24px}
+h1{font-family:"Chill Jinshu Song Text",serif;font-weight:500;font-size:24px}
 
 /* Figma 2441-1360: information flow, style and photo step. */
 @font-face{font-family:"Profile PingFang SC";src:url('./assets/PingFangSC-Semibold.otf') format('opentype');font-weight:600;font-display:swap}
-@font-face{font-family:"寒蝉锦书宋";src:url('./assets/ChillJinshuSongTextMedium.otf') format('opentype');font-weight:500;font-display:swap}
+
 .status-bar span{font-size:4.102564cqw}
 h1{font-size:6.153846cqw}
-.next{font-family:"寒蝉锦书宋",serif;font-weight:500}
+.next{font-family:"Chill Jinshu Song Text",serif;font-weight:500}
 .progress[data-step="2"] span{transform:translateX(100%)}
 #style-fields{top:28.909953%}
 #style-fields legend{margin-bottom:2.307692cqw;line-height:3.589744cqw}

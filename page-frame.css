@@ -3,6 +3,14 @@
   --page-height: 844px;
 }
 
+@font-face {
+  font-family: "Chill Jinshu Song Text";
+  src: url("./assets/ChillJinshuSongTextMedium.otf") format("opentype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
 html,
 body {
   width: 100%;
