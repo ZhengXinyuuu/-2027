@@ -25,7 +25,18 @@
   const launchFrame = layer.querySelector('iframe');
   const profileFrame = layer.querySelector('.profile-stage');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let width, height, frame, elapsed = 0, previous, launchStar;
+  let width, height, frame, elapsed = 0, previous, launchStar, launchReady = false;
+  const waitForLaunchArtwork = () => {
+    const doc = launchFrame.contentDocument;
+    if (!doc || doc.location.href === 'about:blank' || doc.readyState !== 'complete') return;
+    const images = doc.images;
+    Promise.all(Array.from(images, image => image.complete ? Promise.resolve() : new Promise(resolve => {
+      image.addEventListener('load', resolve, { once: true });
+      image.addEventListener('error', resolve, { once: true });
+    }))).then(() => { launchReady = true; });
+  };
+  launchFrame.addEventListener('load', waitForLaunchArtwork);
+  waitForLaunchArtwork();
   const resize = () => { width = layer.clientWidth; height = layer.clientHeight; const dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = width*dpr; canvas.height = height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); };
   resize();
   window.addEventListener('resize', resize);
@@ -96,7 +107,7 @@
     finish();
   });
   function tick(now) {
-    if(previous!==undefined && !document.hidden) elapsed+=Math.min(now-previous,100);
+    if(previous!==undefined && !document.hidden && (elapsed<2330 || launchReady)) elapsed+=Math.min(now-previous,100);
     previous=now;
     if(!launchStar)launchStar=launchFrame.contentDocument?.querySelector('.launch-star');
     draw(elapsed);
