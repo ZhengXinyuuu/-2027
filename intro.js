@@ -1,9 +1,8 @@
 (() => {
   const internal = (() => { try { return new URL(document.referrer).origin === location.origin; } catch { return false; } })();
-  const replay = new URLSearchParams(location.search).get('intro') === 'replay';
-  let onboardingComplete = false;
-  try { onboardingComplete = localStorage.getItem('wuxing-onboarding-complete') === '1'; } catch {}
-  if (!replay && (onboardingComplete || internal || location.search.includes('tab='))) return;
+  const query = new URLSearchParams(location.search);
+  const replay = query.get('intro') === 'replay';
+  if (!replay && (internal || query.has('tab'))) return;
   const home = document.querySelector('.phone');
   const layer = document.createElement('section');
   layer.className = 'intro';
@@ -18,6 +17,7 @@
   }
   chrome.insertAdjacentHTML('beforeend','<div class="intro-indicator"></div>');
   document.body.append(layer);
+  document.documentElement.classList.remove('intro-pending');
   home.inert = true;
   document.documentElement.classList.add('intro-running');
   const canvas = layer.querySelector('canvas'), ctx = canvas.getContext('2d');
@@ -93,7 +93,6 @@
   };
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== profileFrame.contentWindow || event.data?.type !== 'wuxing-profile-finished') return;
-    try { localStorage.setItem('wuxing-onboarding-complete', '1'); } catch {}
     finish();
   });
   function tick(now) {
